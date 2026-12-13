@@ -1,0 +1,20 @@
+* {
+    background-color: aqua;
+}
+
+#menu-main-menu {
+    padding: 2vh 30vw;
+    background-color: blanchedalmond;
+     list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+#menu-main-menu li a {
+    background-color: blanchedalmond;
+    color: black;
+    font-style: normal;
+    text-decoration: none;
+    font-size: 2vw;
+}
