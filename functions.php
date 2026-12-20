@@ -8,7 +8,7 @@ function load_stylesheets(){
 add_action('wp_enqueue_scripts','load_stylesheets');
 
 function loadjs(){
-    wp_register_script('customjs',get_template_directory_uri().'/js/scripts.js',true);
+    wp_register_script('customjs', get_template_directory_uri() . '/js/scripts.js', array(), false, true);
     wp_enqueue_script('customjs');
 }
 
@@ -20,6 +20,8 @@ function theme_support_options(){
         'width' => false,
     );
     add_theme_support('custom-logo',$default);
+    add_theme_support('title-tag');
+    add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script'));
 }
 
 add_action('after_setup_theme','theme_support_options');
