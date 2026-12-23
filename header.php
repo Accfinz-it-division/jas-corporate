@@ -27,7 +27,7 @@
                 'theme_location' => 'main-menu',
                 'container'      => false,
                 'menu_class'     => 'nav-list',
-                'fallback_cb'    => false,
+                'fallback_cb'    => 'jas_primary_menu_fallback',
             ));
             ?>
             <a class="header-cta" href="#contact">Let's talk <span aria-hidden="true">&rarr;</span></a>

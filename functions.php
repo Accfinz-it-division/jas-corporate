@@ -36,6 +36,32 @@ register_nav_menus(
     )
 );
 
+function jas_add_blog_navigation_link($items, $args){
+    if ($args->theme_location !== 'main-menu') {
+        return $items;
+    }
+
+    $posts_page_id = (int) get_option('page_for_posts');
+    $blog_url = $posts_page_id ? get_permalink($posts_page_id) : home_url('/blog/');
+
+    if (strpos($items, esc_url($blog_url)) !== false) {
+        return $items;
+    }
+
+    $current_class = (is_home() || is_archive() || is_singular('post')) ? ' current-menu-item' : '';
+    $aria_current = $current_class ? ' aria-current="page"' : '';
+
+    return $items . '<li class="menu-item menu-item-blog' . esc_attr($current_class) . '"><a href="' . esc_url($blog_url) . '"' . $aria_current . '>Blog</a></li>';
+}
+add_filter('wp_nav_menu_items', 'jas_add_blog_navigation_link', 10, 2);
+
+function jas_primary_menu_fallback(){
+    $posts_page_id = (int) get_option('page_for_posts');
+    $blog_url = $posts_page_id ? get_permalink($posts_page_id) : home_url('/blog/');
+
+    echo '<ul class="nav-list"><li class="menu-item menu-item-blog"><a href="' . esc_url($blog_url) . '">Blog</a></li></ul>';
+}
+
 function main_menu(){
     wp_nav_menu(array(
         'theme_location' => 'main-menu',
