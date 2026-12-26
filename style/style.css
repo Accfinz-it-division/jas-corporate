@@ -1843,8 +1843,9 @@ body.notice-open {
 .nav-links strong { color: var(--navy); font-family: Georgia,serif; font-size: 20px; }
 
 @media (max-width: 980px) {
-    .blog-hero-grid { grid-template-columns: 1fr; align-items: center; gap: 24px; }
-    .blog-featured { grid-template-columns: 52% 48%; }
+    .blog-hero-grid { min-height: 360px; grid-template-columns: 1fr; align-items: center; gap: 24px; padding-bottom: 56px; }
+    .blog-hero-grid > p { margin: 0; }
+    .blog-featured { grid-template-columns: 48% 52%; min-height: 420px; }
     .blog-featured-copy { padding: 38px; }
     .blog-featured-copy h2 { font-size: 34px; }
     .blog-grid { grid-template-columns: repeat(2,1fr); }
@@ -1852,15 +1853,24 @@ body.notice-open {
 }
 
 @media (max-width: 760px) {
-    .blog-hero-grid { min-height: 330px; padding-bottom: 50px; }
-    .blog-hero h1 { font-size: 43px; }
+    .blog-hero-grid { min-height: 0; align-content: end; padding-top: 68px; padding-bottom: 44px; }
+    .blog-hero h1 { font-size: clamp(38px, 11vw, 43px); line-height: 1.06; }
+    .blog-hero h1 br { display: none; }
+    .blog-hero-grid > p { font-size: 16px; }
+    .blog-content.section { padding-top: 68px; padding-bottom: 68px; }
     .blog-featured { grid-template-columns: 1fr; margin-bottom: 70px; }
-    .blog-featured-image { height: 300px; }
+    .blog-featured-image { height: 280px; }
+    .blog-featured-placeholder { min-height: 280px; }
     .blog-featured-copy { padding: 34px 24px; }
-    .blog-featured-copy h2 { font-size: 32px; }
+    .blog-featured-copy h2 { margin-top: 16px; font-size: 32px; }
     .blog-grid-heading h2 { font-size: 38px; }
     .blog-grid { grid-template-columns: 1fr; }
     .blog-card-image { height: 260px; }
+    .blog-card-copy > p { min-height: 0; }
+    .blog-meta { flex-wrap: wrap; row-gap: 6px; }
+    .blog-pagination { margin-top: 42px; }
+    .blog-pagination .nav-links { flex-wrap: wrap; }
+    .blog-pagination .page-numbers { min-width: 38px; height: 38px; }
     .single-post-header-inner { min-height: 390px; }
     .single-post-header h1 { font-size: 44px; }
     .single-post-lead { font-size: 17px; }
@@ -1868,4 +1878,8 @@ body.notice-open {
     .single-post-layout { grid-template-columns: 1fr; gap: 45px; padding-top: 50px; }
     .single-post-sidebar { max-width: none; }
     .single-post-navigation .nav-links { grid-template-columns: 1fr; }
+}
+
+.blog-featured {
+    height: 60vh;
 }

@@ -54,7 +54,7 @@
                         $posts_page_id = get_option( 'page_for_posts' );
                         $posts_page_url = $posts_page_id ? get_permalink( $posts_page_id ) : get_post_type_archive_link( 'post' );
                         ?>
-                        <a href="<?php echo esc_url( $posts_page_url ); ?>">Back to journal <span>&rarr;</span></a>
+                        <a href="<?php echo esc_url( $posts_page_url ); ?>/blog/">Back to journal <span>&rarr;</span></a>
                     </aside>
                 </div>
 
