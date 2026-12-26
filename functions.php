@@ -72,3 +72,17 @@ function main_menu(){
 add_theme_support('post-thumbnails');
 add_image_size('smallest',300,300,true);
 add_image_size('largest',800,800,true);
+
+function my_theme_widgets_init() {
+    register_sidebar(array(
+        'name'          => __('Blog Sidebar', 'textdomain'),
+        'id'            => 'blog-sidebar',
+        'description'   => __('Add widgets here to appear in your blog sidebar.', 'textdomain'),
+        'before_widget' => '<section id="%1$s" class="widget %2$s">',
+        'after_widget'  => '</section>',
+        'before_title'  => '<h2 class="widget-title">',
+        'after_title'   => '</h2>',
+    ));
+}
+
+add_action('widgets_init', 'my_theme_widgets_init');
