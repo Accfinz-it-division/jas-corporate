@@ -75,7 +75,8 @@ add_image_size('largest',800,800,true);
 
 function my_theme_widgets_init() {
     register_sidebar(array(
-        'name'          => __('Blog Sidebar', 'textdomain'),
+        // 'name'          => __('Blog Sidebar', 'textdomain'),
+        'name'          => 'Sidebar',
         'id'            => 'blog-sidebar',
         'description'   => __('Add widgets here to appear in your blog sidebar.', 'textdomain'),
         'before_widget' => '<section id="%1$s" class="widget %2$s">',

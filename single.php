@@ -29,6 +29,12 @@
                     </div>
                 <?php endif; ?>
 
+                <aside>
+                    <?php if ( is_active_sidebar( 'blog-sidebar' ) ) : ?>
+                        <?php dynamic_sidebar( 'blog-sidebar' ); ?>
+                    <?php endif; ?>
+                </aside>
+
                 <div class="container single-post-layout">
                     <div class="single-post-content">
                         <?php the_content(); ?>
